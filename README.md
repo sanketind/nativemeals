@@ -168,7 +168,7 @@ Lunch is lunch only. Dinner is dinner only. Any other mix, including breakfast o
 
 ## Photographs
 
-Stock photos in `public/images/` are stand-ins. Credits are in `public/images/CREDITS.md`. Before launch, replace the files (keep the same names, or change `src` in `data/images.ts`) and rewrite the alt text so it describes the real photo. Set `placeholder` to `false` when a photo is yours.
+Photographs in `public/images/` are Native Meals photos. Credits are in `public/images/CREDITS.md`. Alt text is in `data/images.ts`. Set `placeholder` to `false` on a photo that is yours.
 
 The photos on the site are the hero, the plan cards and the About page. `data/menu.ts` has a sample dish list that no page renders. The dishes visitors read are the weekly menu. An optional `image` cell in the sheet can use a key from `data/images.ts`. Do not leave a dish name sitting on a photo of something else.
 

@@ -19,17 +19,17 @@ export type MenuItem = {
 };
 
 /**
- * SAMPLE MENU. Every item is a stand-in matched to the stock photo on the card.
+ * SAMPLE MENU. Names describe the photographs in `data/images.ts`.
  * Replace this list with the real menu before launch. Do not add dishes, prices
  * or portion sizes that have not been confirmed.
  */
 export const menuItems: MenuItem[] = [
   {
-    id: "idli-sambar",
-    name: "Idli, vada and sambar",
-    description: "Steamed idlis with a vada, sambar and chutney.",
+    id: "eggs-chicken",
+    name: "Eggs with chicken curry",
+    description: "Boiled eggs with chicken curry, rice and roti.",
     mealTypes: ["breakfast"],
-    diet: "veg",
+    diet: "non-veg",
     category: "breakfast",
     imageId: "breakfast",
     price: null,
@@ -37,22 +37,21 @@ export const menuItems: MenuItem[] = [
     isSample: true,
   },
   {
-    id: "roti-thali",
-    name: "Roti, sabzi and dal",
-    description: "Rotis with a vegetable sabzi and dal.",
+    id: "vegetable-plate",
+    name: "Vegetable sabzi, dal and rice",
+    description: "Mixed vegetables with green dal, rice and roti.",
     mealTypes: ["lunch", "dinner"],
     diet: "veg",
-    category: "everyday",
+    category: "vegetarian",
     imageId: "vegetarian",
     price: null,
     availability: "to-be-confirmed",
     isSample: true,
   },
   {
-    id: "vegetable-curry-rice",
-    name: "Vegetable curry with rice",
-    description:
-      "A vegetable curry with peas and cauliflower, eaten with steamed rice.",
+    id: "rajma-rice",
+    name: "Rajma with rice",
+    description: "Rajma with a cabbage sabzi, rice and roti.",
     mealTypes: ["lunch", "dinner"],
     diet: "veg",
     category: "rice-curry",
@@ -62,21 +61,9 @@ export const menuItems: MenuItem[] = [
     isSample: true,
   },
   {
-    id: "seasoned-rice",
-    name: "Seasoned rice",
-    description: "Yellow seasoned rice with herbs, served in a bowl.",
-    mealTypes: ["lunch", "dinner"],
-    diet: "veg",
-    category: "rice-curry",
-    imageId: "riceBowl",
-    price: null,
-    availability: "to-be-confirmed",
-    isSample: true,
-  },
-  {
-    id: "pav-bhaji",
-    name: "Pav bhaji",
-    description: "Soft pav with a spiced vegetable bhaji.",
+    id: "beetroot-kebab",
+    name: "Beetroot kebabs with chickpea curry",
+    description: "Beetroot kebabs with chickpea curry, rice and roti.",
     mealTypes: ["lunch", "dinner"],
     diet: "veg",
     category: "everyday",
@@ -86,9 +73,9 @@ export const menuItems: MenuItem[] = [
     isSample: true,
   },
   {
-    id: "chicken-curry-naan",
-    name: "Chicken curry with naan",
-    description: "A straightforward chicken curry with naan on the side.",
+    id: "chicken-curry",
+    name: "Chicken curry with dal and rice",
+    description: "Chicken curry with yellow dal, rice and roti.",
     mealTypes: ["lunch", "dinner"],
     diet: "non-veg",
     category: "non-vegetarian",
@@ -144,9 +131,9 @@ export const dayStrip: {
   /** TODO: Set a serving time such as "8:30 am" only when it is real. */
   time: string | null;
 }[] = [
-  { meal: "Breakfast", itemId: "idli-sambar", time: null },
-  { meal: "Lunch", itemId: "roti-thali", time: null },
-  { meal: "Dinner", itemId: "chicken-curry-naan", time: null },
+  { meal: "Breakfast", itemId: "eggs-chicken", time: null },
+  { meal: "Lunch", itemId: "vegetable-plate", time: null },
+  { meal: "Dinner", itemId: "chicken-curry", time: null },
 ];
 
 export function getMenuItem(id: string) {

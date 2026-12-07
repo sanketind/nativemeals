@@ -85,7 +85,7 @@ The name: Native is food you come back to. Meals is breakfast, lunch and dinner 
 
 ## Photos
 
-Files in `public/images/` are credited stand-ins. Credits are in `public/images/CREDITS.md`. A dish name must describe the photo it sits on. Before launch, replace the files and the alt text, and mark the photo as no longer a placeholder in `data/images.ts`. Do not leave a name on a picture of a different dish.
+Files in `public/images/` are Native Meals photographs. Credits are in `public/images/CREDITS.md`. A dish name must describe the photo it sits on. When a photo changes, rewrite the alt text in `data/images.ts`. Do not leave a name on a picture of a different dish.
 
 ## Components
 

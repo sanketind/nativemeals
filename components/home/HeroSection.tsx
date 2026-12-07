@@ -18,7 +18,7 @@ export function HeroSection() {
           priority
           quality={90}
           sizes="100vw"
-          className="scale-105 object-[center_36%] brightness-[1.12] contrast-[1.08] saturate-[1.2]"
+          className="object-[68%_center] brightness-[1.04] contrast-[1.04]"
         />
         {/* Thin top wash so the floating header stays clear; plate stays vivid. */}
         <div
@@ -32,7 +32,7 @@ export function HeroSection() {
         <div className="relative max-w-2xl motion-safe:animate-fade-up">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 bg-[radial-gradient(ellipse_at_left_center,rgb(26_46_36/0.78)_0%,rgb(26_46_36/0.42)_52%,transparent_76%)]"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10 bg-[radial-gradient(ellipse_at_left_center,rgb(26_46_36/0.92)_0%,rgb(26_46_36/0.72)_46%,rgb(26_46_36/0.28)_68%,transparent_82%)]"
           />
           <p className={cn(typeStyles.eyebrow, "text-stone/75")}>
             {siteConfig.launchArea}
