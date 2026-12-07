@@ -27,7 +27,7 @@ const points = [
   },
   {
     title: "Cooked fresh, in steel",
-    body: "Breakfast, lunch and dinner are each cooked for their own meal. Every pot and pan is steel.",
+    body: "Lunch and dinner are each cooked for their own meal. Every pot and pan is steel.",
   },
 ];
 

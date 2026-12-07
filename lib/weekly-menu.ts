@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { getImage } from "@/data/images";
+import { isOfferedMeal } from "@/data/plans";
 import { siteConfig } from "@/data/site-config";
 import { buildSampleWeeklyRows } from "@/data/weekly-menu.sample";
 import {
@@ -216,7 +217,9 @@ export function assembleWeeklyMenu(
 ): WeeklyMenuData {
   const start = mondayOf(today);
   const end = sundayOf(today);
-  const inWeek = rows.filter((row) => row.date >= start && row.date <= end);
+  const inWeek = rows.filter(
+    (row) => row.date >= start && row.date <= end && isOfferedMeal(row.meal),
+  );
   const byDate = new Map<string, WeeklyMenuRow[]>();
 
   for (const row of inWeek) {

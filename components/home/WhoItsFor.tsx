@@ -20,7 +20,7 @@ const rows = [
   },
   {
     title: "Dinner at the flat",
-    body: "After work, at the PG or the flat. Breakfast joins when you want the full day.",
+    body: "After work, at the PG or the flat. Take both meals when lunch and dinner should just show up.",
   },
 ] as const;
 

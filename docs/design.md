@@ -74,14 +74,14 @@ Say what the service does in plain words. Do not use em dashes (—) in public c
 - Everyday meals that are tasty, familiar and healthy, cooked fresh. Balanced means a complete meal: a full plate of protein, carbs, fats, vegetables and dal, with kitchen-supplied calories and macros on the menu, plus the kitchen rules. Soft truth about micronutrients in grains, dals and vegetables is fine; inventing vitamin or probiotic numbers is not. Cooked fresh does not name a time of day. Do not say the food should not feel like a diet.
 - The purpose, when the page has room: traditional everyday plates used to be complete; the busy week made that hard; Native cooks the same familiar food carefully so the plate is balanced again. Hindi and Sanskrit names for that idea (*sampoorna anna*, *pushtik aahar*) live in `docs/business.md`. Public copy says complete meal, full plate, familiar food prepared carefully.
 - Handed over at the office gate, the security desk, or the door.
-- Breakfast, lunch and dinner, on a Monday to Friday plan.
-- Veg or non-veg. Lunch and dinner cost more for non-veg. Breakfast is the same either way.
+- Lunch and dinner, on a Monday to Friday plan. Breakfast is not offered yet.
+- Veg or non-veg. Lunch and dinner cost more for non-veg.
 
 The kitchen rules appear on the homepage in How we make it, not as a card in the hero. Other homepage blocks do not repeat them.
 
 Do not name a cuisine to explain the product. People already understand the food. Calories and macros belong on this week's menu when the kitchen has supplied them in the sheet. Do not invent figures, and do not put calorie numbers in the hero. Do not add a nutritionist, weight-loss results, testimonials, or star ratings. Kitchen rules are allowed only when they are true for every meal, and they already live in `data/site-config.ts`.
 
-The name: Native is food you come back to. Meals is breakfast, lunch and dinner on a plan, not a one-off order. The brand name is in the wordmark; the hero headline is the tagline.
+The name: Native is food you come back to. Meals is lunch and dinner on a plan, not a one-off order. The brand name is in the wordmark; the hero headline is the tagline.
 
 ## Photos
 

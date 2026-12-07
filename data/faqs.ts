@@ -17,13 +17,12 @@ export type Faq = {
  */
 const vegLunch = formatInr(pricing.perMeal.lunch);
 const nonVegLunch = formatInr(nonVegPerMeal.lunch);
-const breakfast = formatInr(pricing.perMeal.breakfast);
 export const faqs: Faq[] = [
   {
     id: "what-is-native-meals",
     question: "What is Native Meals?",
     answer:
-      `Native Meals is everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully. Breakfast, lunch and dinner on a meal plan. Each plate shows calories and macros from the kitchen. Meals are cooked fresh and handed over at your office gate or your door. We serve ${siteConfig.serviceAreaShort} in Pune.`,
+      `Native Meals is everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully. Lunch and dinner on a meal plan. Each plate shows calories and macros from the kitchen. Meals are cooked fresh and handed over at your office gate or your door. We serve ${siteConfig.serviceAreaShort} in Pune.`,
     pages: ["faqs"],
   },
   {
@@ -37,14 +36,14 @@ export const faqs: Faq[] = [
     id: "veg-non-veg",
     question: "Do you offer vegetarian and non-vegetarian meals?",
     answer:
-      `Veg lunch and dinner are ${vegLunch}. Non-veg is ${nonVegLunch}. Breakfast is ${breakfast} either way. Tell us which you want when you start, and the day's menu shows what is cooking.`,
+      `Veg lunch and dinner are ${vegLunch}. Non-veg is ${nonVegLunch}. Tell us which you want when you start, and the day's menu shows what is cooking.`,
     pages: ["faqs", "plans"],
   },
   {
     id: "which-plans",
     question: "What meal plans are available?",
     answer:
-      "Lunch, dinner, or breakfast, lunch and dinner together. Choose Monday to Friday, or Monday to Saturday. Lunch and dinner can use different days. Lengths are 3 days, 2 weeks, or 4 weeks.",
+      "Lunch, dinner, or both together. Choose Monday to Friday, or Monday to Saturday. Lunch and dinner can use different days. Lengths are 3 days, 2 weeks, or 4 weeks.",
     pages: ["faqs", "plans"],
   },
   {
@@ -71,7 +70,7 @@ export const faqs: Faq[] = [
     id: "pricing",
     question: "How does pricing work?",
     answer:
-      `Breakfast is ${breakfast}. Lunch and dinner are ${vegLunch} veg and ${nonVegLunch} non-veg. The price per meal is the same for 3 days, 2 weeks, or 4 weeks. Monday to Friday is five of that meal a week. Saturday makes it six. A 3-day try is three of each meal you pick. We confirm the total, and any delivery charge, before you start.`,
+      `Lunch and dinner are ${vegLunch} veg and ${nonVegLunch} non-veg. The price per meal is the same for 3 days, 2 weeks, or 4 weeks. Monday to Friday is five of that meal a week. Saturday makes it six. A 3-day try is three of each meal you pick. We confirm the total, and any delivery charge, before you start.`,
     pages: ["faqs", "plans"],
   },
   {
@@ -99,7 +98,7 @@ export const faqs: Faq[] = [
     id: "whats-in-the-box",
     question: "What is in each meal?",
     answer:
-      "The day's breakfast, lunch or dinner from the weekly menu, cooked fresh: a full plate with protein, carbs, vegetables and dal. Calories and macros sit on the menu next to the dishes. Veg and non-veg are both on it. Check this week's menu to see what is cooking.",
+      "The day's lunch or dinner from the weekly menu, cooked fresh: a full plate with protein, carbs, vegetables and dal. Calories and macros sit on the menu next to the dishes. Veg and non-veg are both on it. Check this week's menu to see what is cooking.",
     pages: ["faqs", "plans"],
   },
 ];

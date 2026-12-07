@@ -39,8 +39,9 @@ const lunchBy = readPublic("NEXT_PUBLIC_LUNCH_BY");
 const dinnerBy = readPublic("NEXT_PUBLIC_DINNER_BY");
 const skipCutoff = readPublic("NEXT_PUBLIC_SKIP_CUTOFF");
 
+// Breakfast is parked (see offeredMeals in data/plans.ts). Keep the env var;
+// leave it out of the printed window until breakfast is offered again.
 const windowBits = [
-  breakfastBy ? `breakfast by ${breakfastBy}` : null,
   lunchBy ? `lunch by ${lunchBy}` : null,
   dinnerBy ? `dinner by ${dinnerBy}` : null,
 ].filter((bit): bit is string => Boolean(bit));
@@ -53,7 +54,7 @@ function joinWindows(bits: string[]) {
 const handover =
   windowBits.length > 0
     ? `Handed over at your office gate, security desk, or your door, with ${joinWindows(windowBits)}.`
-    : "Handed over at your office gate, security desk, or your door. We confirm the breakfast, lunch and dinner window before you start.";
+    : "Handed over at your office gate, security desk, or your door. We confirm the lunch and dinner window before you start.";
 
 /**
  * A skip before the cutoff is carried to the end of the plan.
@@ -70,7 +71,7 @@ export const siteConfig = {
   metaTitle: `Everyday food. Balanced better. ${serviceAreaShort}`,
   tagline: "Everyday food. Balanced better. Hinjewadi, Wakad and Baner, Pune",
   description:
-    "Everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully, in Hinjewadi, Wakad and Baner, Pune. Breakfast, lunch and dinner with calories and macros on each plate, cooked fresh and handed over at your office gate or your door.",
+    "Everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully, in Hinjewadi, Wakad and Baner, Pune. Lunch and dinner with calories and macros on each plate, cooked fresh and handed over at your office gate or your door.",
   /**
    * TODO: Set NEXT_PUBLIC_SITE_URL to the real domain before launch.
    * Used for metadata, Open Graph and the sitemap.

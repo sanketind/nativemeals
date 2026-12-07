@@ -7,15 +7,10 @@ import { Text } from "@/components/ui/Type";
 import { surface, type as typeStyles } from "@/components/ui/styles";
 
 /**
- * A day on Native: three meals with where each one goes.
+ * A day on Native: lunch and dinner with where each one goes.
  * Kitchen rules live in How we make it, not here.
  */
 const plates = [
-  {
-    id: "dayBreakfast",
-    label: "Breakfast",
-    handover: "For the morning, before the day runs away.",
-  },
   {
     id: "dayLunch",
     label: "Lunch",
@@ -32,18 +27,17 @@ export function BrandPromiseSection() {
   return (
     <Section>
       <Container>
-        <SectionHeading eyebrow="A day on Native" title="Breakfast, lunch and dinner.">
+        <SectionHeading eyebrow="A day on Native" title="Lunch and dinner.">
           Each meal cooked for its own slot, then handed over where your day
           actually is.
         </SectionHeading>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-3 md:mt-12 md:gap-4">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-4">
           {plates.map((plate, index) => (
             <li
               key={plate.id}
               className={cn(
                 "motion-safe:animate-rise",
                 index === 1 && "motion-safe:[animation-delay:80ms]",
-                index === 2 && "motion-safe:[animation-delay:160ms]",
               )}
             >
               <figure className={cn(surface.photo, "aspect-[4/5]")}>

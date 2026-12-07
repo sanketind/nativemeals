@@ -22,18 +22,17 @@ import { surface } from "@/components/ui/styles";
 
 const vegLunch = pricing.perMeal.lunch;
 const nonVegLunch = nonVegPerMeal.lunch;
-const breakfast = pricing.perMeal.breakfast;
 
 export const metadata = pageMeta(
   "Monday to Friday Meal Plans",
-  `Monday to Friday lunch and dinner in ${siteConfig.serviceAreaShort}, Pune. Veg lunch is ${formatInr(vegLunch)}, breakfast is ${formatInr(breakfast)}. The handover is confirmed before the first meal.`,
+  `Monday to Friday lunch and dinner in ${siteConfig.serviceAreaShort}, Pune. Veg lunch is ${formatInr(vegLunch)}. The handover is confirmed before the first meal.`,
 );
 
 const steps = [
   {
     number: "01",
     title: "Pick the meals",
-    body: "Lunch, dinner, breakfast, or a mix. Three days to four weeks.",
+    body: "Lunch, dinner, or both. Three days to four weeks.",
   },
   {
     number: "02",
@@ -72,12 +71,12 @@ export default function MealPlansPage() {
         facts={[
           { value: `${formatInr(vegLunch)} veg lunch`, label: `Non-veg ${formatInr(nonVegLunch)}` },
           { value: "3 days to 4 weeks", label: "Monday to Friday, or with Saturday" },
-          { value: `Breakfast ${formatInr(breakfast)}`, label: "Same for veg and non-veg" },
+          { value: "Lunch and dinner", label: "Or either on its own" },
         ]}
       >
-        Lunch is {formatInr(vegLunch)} veg or {formatInr(nonVegLunch)} non-veg.
-        Breakfast is {formatInr(breakfast)}. We confirm the handover spot and
-        the start date before anything begins.
+        Lunch and dinner are {formatInr(vegLunch)} veg or {formatInr(nonVegLunch)}{" "}
+        non-veg. We confirm the handover spot and the start date before anything
+        begins.
       </PageHeader>
 
       <Section tone="mist">
@@ -100,8 +99,8 @@ export default function MealPlansPage() {
       <Section>
         <Container>
           <SectionHeading eyebrow="Plans" title="Or start from a plan.">
-            Lunch and dinner are priced per meal. The all-day plan is the per-day
-            cost of breakfast, lunch and dinner together.
+            Lunch and dinner are priced per meal. Both together is the per-day
+            cost of lunch and dinner.
           </SectionHeading>
           {pricing.status === "draft" ? (
             <p className="mt-4 text-sm text-muted">{pricing.note}</p>

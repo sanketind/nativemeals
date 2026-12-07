@@ -27,7 +27,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Tell us what your days look like."
-        imageId="breakfast"
+        imageId="planLunch"
       >
         Locality, veg or non-veg, a lunch trial or a full week. A name, a
         phone number and a short note is enough. We reply with what is actually

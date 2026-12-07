@@ -1,10 +1,9 @@
-import { getPlan } from "@/data/plans";
+import { getPlan, offeredMeals } from "@/data/plans";
 import { addIsoDays, indiaTodayIso, isValidIsoDate } from "@/lib/dates";
 import {
   isLengthId,
-  isMealSlot,
+  isSelectableMeal,
   isScheduleId,
-  mealSlots,
   quote,
   type MealSchedules,
   type MealSlot,
@@ -82,7 +81,7 @@ function parseSelection(value: unknown): PlanSelection | null {
   const rawMeals = Array.isArray(record.meals) ? record.meals : [];
   const meals: MealSlot[] = [];
   for (const meal of rawMeals) {
-    if (typeof meal !== "string" || !isMealSlot(meal) || meals.includes(meal)) {
+    if (typeof meal !== "string" || !isSelectableMeal(meal) || meals.includes(meal)) {
       return null;
     }
     meals.push(meal);
@@ -103,7 +102,7 @@ function parseSchedules(value: unknown, meals: MealSlot[]): MealSchedules | null
     schedules[meal] = raw;
   }
   for (const key of Object.keys(record)) {
-    if (!(mealSlots as readonly string[]).includes(key)) return null;
+    if (!(offeredMeals as readonly string[]).includes(key)) return null;
   }
   return schedules;
 }

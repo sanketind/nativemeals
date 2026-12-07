@@ -2,16 +2,20 @@ import type { MealType } from "@/data/menu";
 import {
   deliveryDays,
   getPlan,
+  isOfferedMeal,
   lengths,
   nonVegPerMeal,
+  offeredMeals,
   pricing,
   schedules,
   type LengthId,
+  type OfferedMeal,
   type PlanId,
   type ScheduleId,
 } from "@/data/plans";
 import { formatInr } from "@/lib/format";
 
+/** Every meal the pricing model knows. Prefer offeredMeals for what the site sells. */
 export const mealSlots = ["breakfast", "lunch", "dinner"] as const;
 export type MealSlot = (typeof mealSlots)[number];
 
@@ -34,6 +38,11 @@ export function isMealSlot(value: string): value is MealSlot {
   return (mealSlots as readonly string[]).includes(value);
 }
 
+/** True when the value is a meal the site currently sells. */
+export function isSelectableMeal(value: string): value is OfferedMeal {
+  return isOfferedMeal(value);
+}
+
 export function isScheduleId(value: string): value is ScheduleId {
   return schedules.some((schedule) => schedule.id === value);
 }
@@ -52,7 +61,7 @@ export function planIdForMeals(meals: MealSlot[]): PlanId {
 /** Meals preselected by `?plan=`. An unknown id starts on lunch. */
 export function defaultMealsForPlan(id: string): MealSlot[] {
   if (id === "dinner") return ["dinner"];
-  if (id === "everyday") return ["breakfast", "lunch", "dinner"];
+  if (id === "everyday") return [...offeredMeals];
   return ["lunch"];
 }
 
@@ -98,9 +107,9 @@ export function mealRate(meal: MealSlot, diet: PriceDiet | undefined) {
 
 function orderedMeals(meals: MealType[]): MealSlot[] | null {
   if (meals.length === 0) return null;
-  const unique = mealSlots.filter((slot) => meals.includes(slot));
+  const unique = offeredMeals.filter((slot) => meals.includes(slot));
   if (unique.length !== meals.length) return null;
-  return unique;
+  return [...unique];
 }
 
 /** "Mon–Fri, 2 weeks (10 days)". A split week names each meal. */
@@ -164,7 +173,7 @@ export function quote(input: {
     lengthLabel: length.label,
     days: shared?.days ?? null,
     planId,
-    planName: getPlan(planId)?.name ?? "All-day Plan",
+    planName: getPlan(planId)?.name ?? "Lunch and Dinner",
     lines,
     perDay: samePattern ? perDay : null,
     total: lines.reduce((sum, line) => sum + line.perMeal * line.days, 0),

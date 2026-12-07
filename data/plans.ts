@@ -5,6 +5,17 @@ import { formatInr } from "@/lib/format";
 
 export type PlanId = "lunch" | "dinner" | "everyday";
 
+/**
+ * Meals the site sells today. Breakfast stays in MealType and pricing so it
+ * can return later; add it here when the kitchen is ready.
+ */
+export const offeredMeals = ["lunch", "dinner"] as const satisfies readonly MealType[];
+export type OfferedMeal = (typeof offeredMeals)[number];
+
+export function isOfferedMeal(value: string): value is OfferedMeal {
+  return (offeredMeals as readonly string[]).includes(value);
+}
+
 export type PricingTier = {
   label: string;
   /** Per meal, or per day when the card prices every meal together. */
@@ -177,16 +188,16 @@ const planSeeds: Omit<MealPlan, "price" | "priceNote" | "pricingTiers" | "priceU
   },
   {
     id: "everyday",
-    name: "All-day Plan",
-    summary: "Breakfast, lunch and dinner, on one plan.",
+    name: "Lunch and Dinner",
+    summary: "Lunch at the office gate and dinner at the door, on one plan.",
     description:
-      "The full day, or any mix of the three. Useful when both lunch at the office and dinner at home should just show up.",
+      "Both meals together. Useful when lunch at the office and dinner at home should just show up.",
     imageId: "planEveryday",
-    meals: ["breakfast", "lunch", "dinner"],
+    meals: ["lunch", "dinner"],
     frequency: "Monday to Friday, or with Saturday",
     duration: "3 days, 2 weeks, or 4 weeks",
     includes: [
-      "Breakfast, lunch and dinner from the weekly menu",
+      "Lunch and dinner from the weekly menu",
       "Cooked fresh",
       siteConfig.delivery.skipNote,
     ],
@@ -215,9 +226,9 @@ export function getPlan(id: string) {
   return plans.find((plan) => plan.id === id);
 }
 
-/** Lowest per-meal rate. */
+/** Lowest per-meal rate among meals the site currently sells. */
 export function lowestPlanPrice() {
-  const prices = Object.values(pricing.perMeal);
+  const prices = offeredMeals.map((meal) => pricing.perMeal[meal]);
   if (prices.length === 0) return null;
   return Math.min(...prices);
 }

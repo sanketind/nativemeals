@@ -1,6 +1,6 @@
 # Native Meals
 
-The website for Native Meals: everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully, for Hinjewadi, Wakad and Baner, Pune. Breakfast, lunch and dinner on a plan, with kitchen-supplied calories and macros on this week's menu, cooked fresh and handed over at the office gate, the security desk, or the door. The tagline stays Everyday food. Balanced better. Monday to Friday is the main pattern.
+The website for Native Meals: everyday food that is tasty, familiar and healthy. A complete meal, prepared carefully, for Hinjewadi, Wakad and Baner, Pune. Lunch and dinner on a plan, with kitchen-supplied calories and macros on this week's menu, cooked fresh and handed over at the office gate, the security desk, or the door. Breakfast is parked for later. The tagline stays Everyday food. Balanced better. Monday to Friday is the main pattern.
 
 ## Read the project
 
@@ -127,7 +127,7 @@ Add one row per meal option.
 | Column | What to type |
 | --- | --- |
 | date | `2026-11-02`, or `02/11/2026` |
-| meal | Breakfast, Lunch or Dinner |
+| meal | Lunch or Dinner (Breakfast stays parseable for later) |
 | diet | Veg or Non-veg |
 | dishes | The plate, in your own words. Example: `Dal tadka, jeera rice, bhindi, 2 millet rotis` |
 | note | Optional. A short extra, or leave it blank. |
@@ -157,12 +157,13 @@ There is an optional line under the menu, `weeklyMenu.footnote` in `data/site-co
 All prices live in the `pricing` object in `data/plans.ts`. The plan cards and the builder read from it. Do not type prices anywhere else.
 
 - `status`: `"draft"` shows `pricing.note` (“We confirm the total before you start.”). Set `status` to `"confirmed"` once the numbers are real, and that note disappears. It is already `"confirmed"`.
-- `perMeal`: the veg rate, in rupees, for breakfast, lunch and dinner. It is the same at every length. Non-veg lunch and dinner use `nonVegPerMeal`. Breakfast is the same either way.
+- `offeredMeals`: the meals the site sells today (`lunch` and `dinner`). Add `breakfast` here when the kitchen is ready.
+- `perMeal`: the veg rate, in rupees, for each meal type. Breakfast stays in the object for later. The rate is the same at every length. Non-veg lunch and dinner use `nonVegPerMeal`.
 - Days are `weekdays` (Monday to Friday) or `saturday` (Monday to Saturday). Lengths are `trial` (3 days), `two-weeks`, and `four-weeks`. Three days is always 3 tiffins. Two weeks is 10 or 12. Four weeks is 20 or 24. `deliveryDays` in `data/plans.ts` is the count.
 
 The builder multiplies the selected meals by that tiffin count and shows an estimate. The enquiry API calculates the same total again, so the browser cannot submit a different price.
 
-Lunch is lunch only. Dinner is dinner only. Any other mix, including breakfast on its own, is the All-day Plan. Its card shows the per-day cost of all three meals.
+Lunch is lunch only. Dinner is dinner only. Both together is the Lunch and Dinner plan (`everyday`). Its card shows the per-day cost of lunch and dinner.
 
 `frequency`, `includes` and `deliveryTerms` are set on each plan in `data/plans.ts`. The cards read those fields.
 

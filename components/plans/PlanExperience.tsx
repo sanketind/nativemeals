@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import {
   lengths,
   nonVegPerMeal,
+  offeredMeals,
   schedules,
   type LengthId,
   type ScheduleId,
@@ -26,11 +27,16 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Caption, Eyebrow, Heading, Price, Text } from "@/components/ui/Type";
 
-const mealChoices: { id: MealSlot; label: string }[] = [
-  { id: "breakfast", label: "Breakfast" },
-  { id: "lunch", label: "Lunch" },
-  { id: "dinner", label: "Dinner" },
-];
+const mealChoiceLabels: Record<MealSlot, string> = {
+  breakfast: "Breakfast",
+  lunch: "Lunch",
+  dinner: "Dinner",
+};
+
+const mealChoices: { id: MealSlot; label: string }[] = offeredMeals.map((id) => ({
+  id,
+  label: mealChoiceLabels[id],
+}));
 
 const dietChoices: { id: DietChoice; label: string }[] = [
   { id: "veg", label: "Veg" },
@@ -93,12 +99,13 @@ export function PlanExperience() {
             <div className="space-y-8">
               <fieldset>
                 <Eyebrow as="legend">Meals</Eyebrow>
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {mealChoices.map((choice) => {
                     const selected = meals.includes(choice.id);
                     const rate = mealRate(choice.id, diet);
                     const split =
-                      choice.id !== "breakfast" && diet !== "non-veg"
+                      (choice.id === "lunch" || choice.id === "dinner") &&
+                      diet !== "non-veg"
                         ? nonVegPerMeal[choice.id]
                         : null;
                     return (

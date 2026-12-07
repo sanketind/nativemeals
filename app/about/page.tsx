@@ -28,7 +28,7 @@ const weekBeats = [
   },
   {
     title: "Cooked for its slot",
-    body: "Breakfast, lunch and dinner are each cooked fresh for their own meal. An allergy or something you avoid is mentioned when you start. The kitchen says whether it can do it.",
+    body: "Lunch and dinner are each cooked fresh for their own meal. An allergy or something you avoid is mentioned when you start. The kitchen says whether it can do it.",
   },
 ] as const;
 
@@ -71,10 +71,10 @@ export default function AboutPage() {
               Monday and still want it on Friday.
             </Text>
             <Text>
-              Native is food you come back to. Meals is breakfast, lunch and
-              dinner on a plan, not a one-off order. A plan starts when you send
-              your details. We confirm the price, the handover spot, and the
-              first day before anything begins. Nothing is charged on this site.
+              Native is food you come back to. Meals is lunch and dinner on a
+              plan, not a one-off order. A plan starts when you send your
+              details. We confirm the price, the handover spot, and the first
+              day before anything begins. Nothing is charged on this site.
             </Text>
           </div>
           {siteConfig.founderNote ? (

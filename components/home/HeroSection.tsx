@@ -46,9 +46,8 @@ export function HeroSection() {
             Everyday food. Balanced better.
           </Heading>
           <Text size="lede" tone="inverse" className="mt-5 max-w-md text-stone/90">
-            Breakfast, lunch and dinner you can eat every day. Complete,
-            familiar meals, cooked fresh and handed over at your office gate
-            or your door.
+            Lunch and dinner you can eat every day. Complete, familiar meals,
+            cooked fresh and handed over at your office gate or your door.
           </Text>
           <div className="mt-8 flex flex-wrap gap-3">
             <StartCTA />

@@ -7,7 +7,7 @@ const steps = [
   {
     number: "01",
     title: "Pick the meals",
-    body: "Lunch, dinner, breakfast, or a mix. Three days to four weeks.",
+    body: "Lunch, dinner, or both. Three days to four weeks.",
   },
   {
     number: "02",

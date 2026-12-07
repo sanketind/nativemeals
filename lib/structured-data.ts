@@ -1,6 +1,6 @@
 import { images } from "@/data/images";
 import { type Faq } from "@/data/faqs";
-import { nonVegPerMeal, pricing } from "@/data/plans";
+import { isOfferedMeal, nonVegPerMeal, pricing } from "@/data/plans";
 import { siteConfig } from "@/data/site-config";
 
 export type JsonLdNode = Record<string, unknown>;
@@ -76,17 +76,28 @@ export function mealPlanOffers(): JsonLdNode | null {
     };
   }
 
+  const itemListElement: JsonLdNode[] = [];
+  if (isOfferedMeal("breakfast")) {
+    itemListElement.push(offer("Breakfast", pricing.perMeal.breakfast));
+  }
+  if (isOfferedMeal("lunch")) {
+    itemListElement.push(
+      offer("Veg lunch", pricing.perMeal.lunch),
+      offer("Non-veg lunch", nonVegPerMeal.lunch),
+    );
+  }
+  if (isOfferedMeal("dinner")) {
+    itemListElement.push(
+      offer("Veg dinner", pricing.perMeal.dinner),
+      offer("Non-veg dinner", nonVegPerMeal.dinner),
+    );
+  }
+
   return {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     name: `${siteConfig.name} meal plans`,
-    itemListElement: [
-      offer("Breakfast", pricing.perMeal.breakfast),
-      offer("Veg lunch", pricing.perMeal.lunch),
-      offer("Non-veg lunch", nonVegPerMeal.lunch),
-      offer("Veg dinner", pricing.perMeal.dinner),
-      offer("Non-veg dinner", nonVegPerMeal.dinner),
-    ],
+    itemListElement,
   };
 }
 

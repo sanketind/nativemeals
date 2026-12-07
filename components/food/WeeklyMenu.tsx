@@ -47,7 +47,7 @@ function DayCard({
         className={cn(
           "px-5",
           day.isToday
-            ? "divide-y divide-dashed divide-ink/15 md:grid md:grid-cols-3 md:divide-x md:divide-y-0"
+            ? "divide-y divide-dashed divide-ink/15 md:grid md:grid-cols-2 md:divide-x md:divide-y-0"
             : "divide-y divide-dashed divide-ink/15",
         )}
       >
