@@ -122,9 +122,9 @@ export const siteConfig = {
   ] satisfies SocialLink[],
   messages: {
     general:
-      "Hi Native Meals, I want everyday food on a plan. I am looking at a lunch trial.",
+      "Hi Native Meals, I want everyday food on a plan. I am looking at a 3-day trial.",
     trial:
-      "Hi Native Meals, I want to try one lunch. My office or locality is ",
+      "Hi Native Meals, I want to start with a 3-day trial. My office or locality is ",
     service:
       "Hi Native Meals, can you deliver to my office gate? My locality is ",
     plans: "Hi Native Meals, I want a Monday to Friday lunch plan in Hinjewadi, Wakad or Baner.",
@@ -137,7 +137,7 @@ export const siteConfig = {
   footerNav: [
     { href: "/#this-week", label: "This week's menu" },
     { href: "/meal-plans", label: "Meal Plans" },
-    { href: "/about", label: "About" },
+    { href: "/about", label: "Our Story" },
     { href: "/faqs", label: "FAQs" },
     { href: "/contact", label: "Contact" },
     { href: "/privacy", label: "Privacy Policy" },
@@ -162,7 +162,7 @@ export const siteConfig = {
     },
     {
       title: "No preservatives",
-      body: "No mayo. Sauces and chutneys are made in our own kitchen.",
+      body: "Nothing is added to make food keep longer. Every meal is cooked fresh in our own kitchen.",
     },
     {
       title: "No non-stick",

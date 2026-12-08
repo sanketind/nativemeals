@@ -29,7 +29,7 @@ export default function ContactPage() {
         title="Tell us what your days look like."
         imageId="planLunch"
       >
-        Locality, veg or non-veg, a lunch trial or a full week. A name, a
+        Locality, veg or non-veg, a 3-day trial, or a 2 or 4 week plan. A name, a
         phone number and a short note is enough. We reply with what is actually
         available.
       </PageHeader>

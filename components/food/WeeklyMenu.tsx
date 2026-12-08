@@ -93,7 +93,7 @@ function EmptyWeek({ source }: { source: WeeklyMenuData["source"] }) {
     >
       <Text className="max-w-xl">{message}</Text>
       <div className="mt-6 flex flex-wrap gap-3">
-        <ButtonLink href="/meal-plans#enquire" variant="accent">Start your plan</ButtonLink>
+        <ButtonLink href="/meal-plans#build" variant="accent">Start your plan</ButtonLink>
         <ButtonLink href="/contact" variant="secondary">
           Contact us
         </ButtonLink>

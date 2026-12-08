@@ -70,7 +70,7 @@ export const faqs: Faq[] = [
     id: "pricing",
     question: "How does pricing work?",
     answer:
-      `Lunch and dinner are ${vegLunch} veg and ${nonVegLunch} non-veg. The price per meal is the same for 3 days, 2 weeks, or 4 weeks. Monday to Friday is five of that meal a week. Saturday makes it six. A 3-day try is three of each meal you pick. We confirm the total, and any delivery charge, before you start.`,
+      `Lunch and dinner are ${vegLunch} veg and ${nonVegLunch} non-veg. The price per meal is the same for 3 days, 2 weeks, or 4 weeks. Monday to Friday is five of that meal a week. Saturday makes it six. A 3-day trial is three of each meal you pick, at the same rate. We confirm the total, and any delivery charge, before you start.`,
     pages: ["faqs", "plans"],
   },
   {

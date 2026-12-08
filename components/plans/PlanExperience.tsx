@@ -91,8 +91,8 @@ export function PlanExperience() {
         <Container>
           <SectionHeading eyebrow="Your plan" title="Build a plan around your week.">
             Monday to Friday is the office week. Add Saturday if you want it.
-            Lunch and dinner can use different days. Three days is 3 of each
-            meal you pick, at the same price per meal. Nothing is charged on
+            Lunch and dinner can use different days. Start with a 3-day trial,
+            at the same price per meal as longer plans. Nothing is charged on
             this page.
           </SectionHeading>
           <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
@@ -209,7 +209,7 @@ export function PlanExperience() {
                     <Row
                       key={line.meal}
                       label={line.label}
-                      value={`${formatInr(line.perMeal)} / meal · ${line.days}`}
+                      value={`${formatInr(line.perMeal)} / meal · ${line.days} ${line.days === 1 ? "meal" : "meals"}`}
                     />
                   ))}
                   {estimate.perDay !== null ? (

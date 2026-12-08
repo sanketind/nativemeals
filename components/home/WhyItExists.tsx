@@ -1,3 +1,4 @@
+import { siteConfig } from "@/data/site-config";
 import { StartCTA } from "@/components/ui/StartCTA";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -5,21 +6,23 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Text } from "@/components/ui/Type";
 
 /**
- * Why Native exists. Opens the homepage story before the day-on-Native photos.
+ * Why Native exists, and who it is for. Opens the homepage story before the day-on-Native photos.
  * Keep to the purpose in docs/business.md. No invented claims.
  */
 export function WhyItExists() {
   return (
     <Section tone="white">
       <Container>
-        <SectionHeading eyebrow="Why Native" title="The busy week made the plate incomplete.">
-          Traditional everyday meals used to be a full plate. Work leaves little
-          time to plan, shop and cook carefully every day. Something drops.
+        <SectionHeading eyebrow="Why Native" title="Your week is full. Your plate should be too.">
+          The food we grew up on was a complete plate: dal, sabzi, roti, rice
+          and something with protein. With a full working day in{" "}
+          {siteConfig.serviceAreaShort}, there is rarely time to plan, shop and
+          cook that every day. Something drops.
         </SectionHeading>
         <Text className="mt-6 max-w-2xl">
-          Native Meals brings that balance back. The same familiar food, prepared
-          carefully: tasty, familiar, healthy. So the meal is complete without
-          asking you to become the kitchen.
+          Native Meals cooks that familiar plate for you, carefully, every day.
+          Tasty, familiar, healthy and complete, without asking you to run a
+          kitchen after work.
         </Text>
         <div className="mt-7">
           <StartCTA />

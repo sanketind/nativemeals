@@ -20,7 +20,7 @@ export const metadata = pageMeta(
 const weekBeats = [
   {
     title: "Monday to Friday",
-    body: "Saturday can be added. Sunday stays off. The kitchen posts the week; you choose veg or non-veg. There is no plate you build yourself.",
+    body: "Saturday can be added. Sunday stays off. The kitchen plans a varied weekly menu so you never have to decide what to eat. You choose veg or non-veg.",
   },
   {
     title: "Gate or door",
@@ -94,7 +94,7 @@ export default function AboutPage() {
         <Container>
           <SectionHeading eyebrow="A week on the plan" title="How the week actually runs.">
             One rhythm for the office week. Meals that arrive where you are,
-            without a plate you build yourself.
+            from a menu the kitchen plans for you.
           </SectionHeading>
           <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
             {weekBeats.map((beat) => (
@@ -164,8 +164,8 @@ export default function AboutPage() {
       <FinalCTA
         tone="field"
         title="See if a plan fits your week."
-        body="Try one lunch first. Tell us your office, your home, and the day you want to start."
-        primaryHref="/meal-plans#enquire"
+        body="Start with a 3-day trial, or book 2 or 4 weeks. Share your office or home address and the day you want to begin."
+        primaryHref="/meal-plans#build"
       />
     </>
   );

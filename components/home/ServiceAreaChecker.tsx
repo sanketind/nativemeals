@@ -31,9 +31,9 @@ export function ServiceAreaChecker() {
             ))}
           </ul>
           <Text className="mt-4">
-            Native Meals serves {siteConfig.serviceAreaShort} in {siteConfig.city}.
-            Office tiffins are handed over at the gate or the security desk.
-            Share your locality and we will confirm it.
+            We cook for offices and homes in {siteConfig.serviceAreaShort},{" "}
+            {siteConfig.city}. Office tiffins go to the gate or the security
+            desk. Tell us your locality and we will confirm it.
           </Text>
           <div className="mt-6 flex flex-wrap gap-3">
             <WhatsAppCTA variant="secondary" message={siteConfig.messages.service}>

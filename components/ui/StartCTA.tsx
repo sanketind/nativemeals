@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 
 export function StartCTA({
-  href = "/meal-plans#enquire",
+  href = "/meal-plans#build",
   label = "Start your plan",
   variant = "accent",
   className,

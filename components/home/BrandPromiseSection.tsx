@@ -14,12 +14,12 @@ const plates = [
   {
     id: "dayLunch",
     label: "Lunch",
-    handover: "At the office gate or the security desk.",
+    handover: "At the office gate or the security desk. Working from home? It comes to your door.",
   },
   {
     id: "dayDinner",
     label: "Dinner",
-    handover: "At your door: the PG or the flat after work.",
+    handover: "At your PG or flat after work. Take both on the Lunch and Dinner plan.",
   },
 ] as const;
 
@@ -27,9 +27,9 @@ export function BrandPromiseSection() {
   return (
     <Section>
       <Container>
-        <SectionHeading eyebrow="A day on Native" title="Lunch and dinner.">
-          Each meal cooked for its own slot, then handed over where your day
-          actually is.
+        <SectionHeading eyebrow="A day on Native" title="Lunch and dinner, where your day is.">
+          Each meal is cooked fresh for its own slot, then handed over at the
+          office gate or your door.
         </SectionHeading>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-4">
           {plates.map((plate, index) => (

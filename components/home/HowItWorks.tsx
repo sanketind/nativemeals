@@ -7,7 +7,7 @@ const steps = [
   {
     number: "01",
     title: "Pick the meals",
-    body: "Lunch, dinner, or both. Three days to four weeks.",
+    body: "Lunch, dinner, or both. A 3-day trial, 2 weeks or 4 weeks.",
   },
   {
     number: "02",
@@ -17,7 +17,7 @@ const steps = [
   {
     number: "03",
     title: "We confirm, then start",
-    body: "Price, handover spot, and first day, agreed before the first tiffin.",
+    body: "Price, handover spot and first day, agreed with you. Meals travel to your gate or door in an eco-friendly box.",
   },
 ];
 
@@ -26,7 +26,8 @@ export function HowItWorks() {
     <Section tone="field" className="text-stone">
       <Container>
         <SectionHeading tone="inverse" eyebrow="How it works" title="From a choice to a tiffin.">
-          An enquiry starts the plan. Nothing is charged on this site.
+          Send your details and we confirm everything before the first tiffin.
+          Nothing is charged on this site.
         </SectionHeading>
         <StepList steps={steps} className="mt-12 md:mt-16 md:grid-cols-3" />
       </Container>

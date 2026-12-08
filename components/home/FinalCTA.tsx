@@ -6,8 +6,8 @@ import { Eyebrow, Heading, Text } from "@/components/ui/Type";
 export function FinalCTA({
   tone = "white",
   title = "Start your plan.",
-  body = "Try one lunch first. Tell us your office, your home, and the day you want to start.",
-  primaryHref = "/meal-plans#enquire",
+  body = "Start with a 3-day trial, or book 2 or 4 weeks. Share your office or home address and the day you want to begin.",
+  primaryHref = "/meal-plans#build",
   primaryLabel = "Start your plan",
 }: {
   tone?: "white" | "field";

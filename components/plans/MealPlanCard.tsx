@@ -72,13 +72,14 @@ export function MealPlanCard({
                   <dd className="mt-1 text-sm font-semibold text-ink">
                     {tier.weekdays === tier.withSaturday
                       ? tier.weekdays
-                      : `${tier.weekdays} or ${tier.withSaturday}`}
+                      : `${tier.weekdays} or ${tier.withSaturday}`}{" "}
+                    {plan.priceUnit === "day" ? "days" : "meals"}
                   </dd>
                 </div>
               ))}
             </dl>
             <p className="mt-3 text-sm text-muted">
-              3 days is 3 of each meal you pick, at the same price per meal. Nothing is charged on this page.
+              Start with a 3-day trial at the same per-meal rate. Nothing is charged on this page.
             </p>
           </>
         ) : null}

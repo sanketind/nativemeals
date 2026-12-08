@@ -119,7 +119,7 @@ export function MobileNav({ tone = "ink" }: { tone?: "ink" | "stone" }) {
                     Contact
                   </Link>
                 </nav>
-                <ButtonLink href="/meal-plans#enquire" variant="accent" className="mt-6" onClick={() => setOpen(false)}>
+                <ButtonLink href="/meal-plans#build" variant="accent" className="mt-6" onClick={() => setOpen(false)}>
                   Start your plan
                 </ButtonLink>
               </div>

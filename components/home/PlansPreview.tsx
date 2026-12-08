@@ -18,8 +18,8 @@ export function PlansPreview() {
             </ButtonLink>
           }
         >
-          Pick lunch, dinner, or both. Veg or non-veg. The rate stays the same
-          at every length.
+          Lunch, dinner, or both. Veg or non-veg. The same rate whether you
+          take a 3-day trial or 4 weeks.
         </SectionHeading>
         <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
           {plans.map((plan) => (

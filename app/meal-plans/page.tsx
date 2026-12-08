@@ -32,7 +32,7 @@ const steps = [
   {
     number: "01",
     title: "Pick the meals",
-    body: "Lunch, dinner, or both. Three days to four weeks.",
+    body: "Lunch, dinner, or both. A 3-day trial, 2 weeks or 4 weeks.",
   },
   {
     number: "02",
@@ -47,7 +47,7 @@ const steps = [
   {
     number: "04",
     title: "Meals arrive",
-    body: `The tiffin shows up at the office gate or your door. ${siteConfig.delivery.skipNote}`,
+    body: `The tiffin arrives at the office gate or your door in an eco-friendly box. ${siteConfig.delivery.skipNote}`,
   },
 ];
 
@@ -61,7 +61,7 @@ export default function MealPlansPage() {
       <JsonLd data={[faqPage(faqsFor("plans")), mealPlanOffers()]} />
       <PageHeader
         eyebrow="Meal plans"
-        title="Monday to Friday, at the office gate."
+        title="Lunch at the gate. Dinner at your door."
         imageId="planLunch"
         actions={
           <ButtonLink href="#build" variant="accent">
@@ -83,11 +83,11 @@ export default function MealPlansPage() {
         <Container>
           <SectionHeading
             eyebrow="Everyday food. Balanced better."
-            title="A week of meals that arrive."
+            title="Complete plates, all week."
           >
-            Complete, familiar plates, with kitchen rules and macros on the menu.
-            Monday to Friday at the gate or your door. An enquiry starts the
-            plan. Nothing is charged on this site.
+            Tasty, familiar lunch and dinner, cooked to our kitchen rules, with
+            calories and macros on the menu. Monday to Friday, or add Saturday.
+            Send your details to start. Nothing is charged on this site.
           </SectionHeading>
         </Container>
       </Section>
@@ -118,7 +118,7 @@ export default function MealPlansPage() {
       <Section tone="field" className="text-stone">
         <Container>
           <SectionHeading tone="inverse" eyebrow="How it works" title="From a choice to a tiffin.">
-            Same path as the homepage, with one more step when the meals arrive.
+            Four steps, and nothing is charged on this site.
           </SectionHeading>
           <StepList steps={steps} className="mt-12 md:mt-16 md:grid-cols-2 lg:grid-cols-4" />
         </Container>
@@ -166,7 +166,7 @@ export default function MealPlansPage() {
 
       <FinalCTA
         tone="field"
-        title="Start with three days, or stay for four weeks."
+        title="Start with a 3-day trial, or stay for four weeks."
         body="Choose the meals and the length, then send your details. We confirm the handover spot before the first tiffin."
         primaryHref="#build"
         primaryLabel="Start your plan"
