@@ -1,13 +1,44 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { headers } from "next/headers";
 import { ImageResponse } from "next/og";
 
 export const alt = "Native Meals. Everyday food. Balanced better.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+async function loadOgFont() {
+  try {
+    return await readFile(join(process.cwd(), "app/fonts/DMSans-Bold.woff"));
+  } catch {
+    // The Cloudflare Worker filesystem root is /bundle, so the project path is missing.
+  }
+
+  try {
+    return await readFile(
+      join(process.cwd(), "server-functions/default/app/fonts/DMSans-Bold.woff"),
+    );
+  } catch {
+    // Fall through to the public font if the bundled file is unavailable.
+  }
+
+  const headerStore = await headers();
+  const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host");
+  if (!host) {
+    throw new Error("The Open Graph font could not be loaded.");
+  }
+
+  const protocol = headerStore.get("x-forwarded-proto") ?? "http";
+  const response = await fetch(`${protocol}://${host}/fonts/DMSans-Bold.woff`);
+  if (!response.ok) {
+    throw new Error("The Open Graph font could not be loaded.");
+  }
+
+  return Buffer.from(await response.arrayBuffer());
+}
+
 export default async function OpenGraphImage() {
-  const font = await readFile(join(process.cwd(), "app/fonts/DMSans-Bold.woff"));
+  const font = await loadOgFont();
 
   return new ImageResponse(
     (

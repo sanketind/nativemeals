@@ -27,6 +27,37 @@ pnpm build
 
 Copy `.env.example` to `.env.local` and fill in only the values you actually have. Empty values are fine. The site stays honest about anything that is missing.
 
+## Deploy
+
+The site runs on Cloudflare Workers. Local development still uses `pnpm dev`.
+
+Before the first deploy, create the cache bucket once:
+
+```bash
+pnpm exec wrangler r2 bucket create nativemeals-opennext-cache
+```
+
+Then, from a machine logged in to Cloudflare:
+
+```bash
+pnpm preview
+pnpm deploy
+```
+
+`pnpm preview` builds the Worker and serves it locally. `pnpm deploy` builds and publishes it.
+
+For Git deploys, connect `sanketind/nativemeals` in Cloudflare Workers Builds and use:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm exec opennextjs-cloudflare build` |
+| Deploy command | `pnpm exec opennextjs-cloudflare deploy -- --keep-vars` |
+| Preview command | `pnpm exec opennextjs-cloudflare upload -- --keep-vars` |
+
+`--keep-vars` keeps dashboard variables and secrets in place on each deploy.
+
+Put every value from `.env.example` in two places in Cloudflare: **Build variables and secrets**, and the Worker's runtime **Variables and Secrets**. `NEXT_PUBLIC_*` values are written into the site at build time. Set `NEXT_PUBLIC_SITE_URL` to the live domain before the production build. Keep `ENQUIRY_WEBHOOK_URL`, `WEEKLY_MENU_CSV_URL` and `REVALIDATE_SECRET` as secrets.
+
 ## Where things live
 
 Do not scatter business details through the components. Change them here:

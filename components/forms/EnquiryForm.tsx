@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { plans, pricing, type LengthId } from "@/data/plans";
 import { addIsoDays, indiaTodayIso } from "@/lib/dates";
 import { formatInr } from "@/lib/format";
@@ -44,6 +44,18 @@ const handoverChoices: { id: Exclude<HandoverChoice, "">; label: string }[] = [
   { id: "both", label: "Both" },
 ];
 
+function subscribeToday() {
+  return () => {};
+}
+
+function clientToday() {
+  return indiaTodayIso();
+}
+
+function serverToday() {
+  return null;
+}
+
 export function EnquiryForm({
   type,
   defaultPlan = "",
@@ -61,7 +73,8 @@ export function EnquiryForm({
   );
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<SubmitState>({ status: "idle" });
-  const [today, setToday] = useState<string | null>(null);
+  const clientDate = useSyncExternalStore(subscribeToday, clientToday, serverToday);
+  const today = type === "plan" ? clientDate : null;
 
   function update<K extends keyof EnquiryInput>(key: K, value: EnquiryInput[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -134,11 +147,6 @@ export function EnquiryForm({
   const showStart = type === "plan";
   const nameRequired = type !== "serviceability";
   const localityRequired = type !== "contact";
-
-  useEffect(() => {
-    if (!showStart) return;
-    setToday(indiaTodayIso());
-  }, [showStart]);
 
   return (
     <form onSubmit={onSubmit} noValidate className="relative space-y-4">
